@@ -51,3 +51,20 @@ def load_bike_sharing(data_home: str | Path = DATA_HOME) -> Dataset:
     X = pd.get_dummies(bunch.data, drop_first=True, dtype=float)
     y = bunch.target.astype(float).rename("count")
     return Dataset(name="bike_sharing", X=X.astype(float), y=y)
+
+
+def load_palmer_penguins(data_home: str | Path = DATA_HOME) -> Dataset:
+    """Predict penguin body mass in grams using complete morphological and group records."""
+    path = Path(data_home) / "penguins.csv"
+    if path.exists():
+        frame = pd.read_csv(path)
+    else:
+        url = "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv"
+        frame = pd.read_csv(url)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        frame.to_csv(path, index=False)
+
+    features = ["flipper_length_mm", "bill_length_mm", "bill_depth_mm", "species", "sex", "island"]
+    records = frame.dropna(subset=features + ["body_mass_g"])
+    X = pd.get_dummies(records[features], drop_first=True, dtype=float)
+    return Dataset("palmer_penguins", X.astype(float), records["body_mass_g"].astype(float))

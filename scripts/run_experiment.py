@@ -14,6 +14,8 @@ import pandas as pd
 
 from iml_feature_effects import PartialDependence, Roughness, evaluate, get_models, load_bike_sharing
 
+from iml_feature_effects.data import load_palmer_penguins
+
 RESULTS = Path("results")
 SEED = 0
 
@@ -37,7 +39,10 @@ def plot_curves(curves: pd.DataFrame, dataset: str, path: Path) -> None:
 
 def main() -> None:
     scores, curves = evaluate(
-        datasets=[(load_bike_sharing(), ["hour", "temp", "humidity"])],
+        datasets=[
+            (load_bike_sharing(), ["hour", "temp", "humidity"]),
+            (load_palmer_penguins(), ["flipper_length_mm", "bill_length_mm", "bill_depth_mm"]),
+        ],
         models=get_models(seed=SEED),
         effect=PartialDependence(),
         properties=[Roughness()],
