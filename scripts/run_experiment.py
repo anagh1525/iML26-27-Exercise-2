@@ -34,7 +34,6 @@ def plot_curves(curves: pd.DataFrame, dataset: str, path: Path) -> None:
     fig.suptitle(dataset)
     fig.tight_layout()
     fig.savefig(path, dpi=150)
-    plt.close(fig)
 
 
 def main() -> None:
@@ -53,8 +52,9 @@ def main() -> None:
     scores.to_csv(RESULTS / "scores.csv", index=False)
     curves.to_csv(RESULTS / "curves.csv", index=False)
     for dataset in curves["dataset"].unique():
-        plot_curves(curves, dataset, RESULTS / f"effects_{dataset}.png")
-    print(scores.to_string(index=False))
+        path = RESULTS / f"effects_{dataset}.png"
+        plot_curves(curves, dataset, path)
+    plt.show()
 
 
 if __name__ == "__main__":
